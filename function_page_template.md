@@ -1,3 +1,4 @@
+```
 Description
 
 **Arguments:**
@@ -14,7 +15,7 @@ Description
 ### Example 1 Title
 
 INPUT:
-```
+`` `
 import tracertools as tt
 
 variable = tt.function_name(
@@ -22,9 +23,10 @@ variable = tt.function_name(
 )
 
 print(variable)
-```
+`` `
 
 OUTPUT:
-```
+`` `
 output1
+`` `
 ```
