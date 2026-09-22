@@ -1,4 +1,3 @@
-# bucket_convert_colons
 This function converts file names or paths that contain colons to a Windows-safe alternative and back. This is most commonly used when creating legacy-format neuroglancer volumes with single-resolution unsharded meshes in them and uploading or downloading them to/from a bucket. These types of files require colons in their names - a format forbidden by the Windows OS, which strictly reserves the colon character for drive names (e.g. "C:\").
 
 Specifically, this function converts between ":" colon characters and "___" triple-underscores, a generally safe and unused character combination for file storage and access that shouldn't cause side effects.
