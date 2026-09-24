@@ -37,12 +37,12 @@ This function takes a shortened neuroglancer link with one or more point annotat
   * if using non-nokura bucket, must be set to False
 * `smooth_mesh` (integer, optional, default=0)
   * how many iterations of smoothing to apply to the final mesh
-  * uses `trimesh.smoothing.filter_taubin()` [laplacian smoothing operation with taubin filtering](https://trimesh.org/trimesh.smoothing.html)
+  * uses `trimesh.smoothing.filter_taubin()`
   * occurs before decimation
   * passing a float instead of an integer will round down
 * `smooth_submesh` (integer, optional, default=0)
   * how many iterations of smoothing to apply to the submeshes
-  * uses `trimesh.smoothing.filter_taubin()` [laplacian smoothing operation with taubin filtering](https://trimesh.org/trimesh.smoothing.html)
+  * uses `trimesh.smoothing.filter_taubin()`
   * occurs before decimation
   * passing a float instead of an integer will round down
 * `decimate_mesh` (float, optional, default=0.0)
