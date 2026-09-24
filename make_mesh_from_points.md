@@ -226,7 +226,7 @@ Mesh decimation successful. 1094 faces reduced to 802 faces.
 
 As you can see in [this link](https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/4726227319914496), despite a 26% reduction in the total number of faces for the decimated mesh (red), the visual appearance is nearly identical to the original (in yellow). Decimating the submeshes instead can produce a more noticeable difference, particularly around the joints like with smoothing. 
 
->![NOTE]
+>[!NOTE]
 >Currently a bug exists where extreme decimation of submeshes can pull their boundaries too far apart to join, resulting ins a "Not all meshes are volumes!" ValueError. For this reason, final mesh decimation is recommended until a failsafe can be implemented.
 
 ### Good Mesh Construction
