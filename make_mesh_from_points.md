@@ -96,7 +96,7 @@ The alpha shape technique then takes this result and removes all the triangles t
 
 Trying different alpha values for the same point cloud is therefore often necessary to hone in on a good final result that's as tight to the original points as possible without creating gaps in the mesh. This function starts at an alpha value equal to 1.5 times the median distance between each point and its nearest neighboring point by default, then tries repeatedly incrementing the alpha value up by 50% with each pass until it hits a mesh that's "watertight" (one that doesn't have any holes in it).
 
-If `autotighten` is set to `True` (which it is by default, it will then step backwards, iteratively trying alpha values halfway between the last successful and last failed values until these two values are less than 1 apart. 
+If `autotighten` is set to `True` (which it is by default) it will then step backwards, iteratively trying alpha values halfway between the last successful and last failed values until these two values are less than 1 apart. 
 
 It does this for each of the point annotation layers in the initial neuroglancer link, then fuses all the resulting meshes together using a [trimesh boolean manifold](https://trimesh.org/trimesh.boolean.html) union operation.
 
@@ -106,34 +106,91 @@ Prior to the creation of the autotightener, manual alpha value passing was often
 
 ### Smoothing
 
-The results of the default mesh generation can look a little jagged sometimes. While this may be more accurate to the geometry of the original point cloud, it's often not necessary or desired. To soften this effect, smoothing can be used with the `smooth_mesh` and 'smooth_submesh` arguments. 
+The results of the default mesh generation can look a little jagged sometimes. While this may be more accurate to the geometry of the original point cloud, it's often not necessary or desired. To soften this effect, smoothing can be used with the `smooth_mesh` and 'smooth_submesh` arguments. The integer you feed in is the number of smoothing passes the function will put the mesh through. Generally it's not recommended to do more than 1 or maybe 2, as higher numbers may produce distorted results.
 
-The smoothing used by this function is trimesh's baked-in [smoothing.filter_taubin() method](https://trimesh.org/trimesh.smoothing.html), which uses [laplacian smoothing](https://en.wikipedia.org/wiki/Laplacian_smoothing) with [taubin filtering](https://mtex-toolbox.github.io/taubinFilter.html), a process I won't pretend to understand, but which has so far produced good results.
+The smoothing in this function uses trimesh's baked-in [smoothing.filter_taubin() method](https://trimesh.org/trimesh.smoothing.html), which uses [laplacian smoothing](https://en.wikipedia.org/wiki/Laplacian_smoothing) with [taubin filtering](https://mtex-toolbox.github.io/taubinFilter.html) - a process I won't pretend to understand, but which has so far produced good results.
 
 ### Decimation
 
 While the automatic mesh generation is often fairly good, it can sometimes produce results that contain more triangles that are really necessary to achieve the desired shape. Since more triangles require more computational power to both render and perform analysis on (e.g. with the [calc_seg_mesh_intersect](https://github.com/jaybgager/tracertools/wiki/calc_seg_mesh_intersect) function), it's often useful to run your mesh through a decimation process. This reduces the total number of triangles as close to the requested number as possible without creating holes in the mesh.
 
-The decimation in this function uses trimesh's baked-in `simplify_quadric_decimation` method, which is itself based on open3D's [simplify_quadratic_decimation](https://www.open3d.org/docs/0.7.0/python_api/open3d.geometry.simplify_quadric_decimation.html) method, which ultimately derives from a mathematical technique called [Quadratic Error Metric Decimation](https://www.mgarland.org/files/papers/quadrics.pdf). 
+Decimation happens after smoothing in each step (i.e. submesh decimation happens after submesh smoothing and final mesh decimation happens after final mesh smoothing). This order was chosen based on trial and error during testing, which consistently produced better results.
 
+The decimation in this function uses trimesh's baked-in `simplify_quadric_decimation` method, which is itself based on open3D's [simplify_quadric_decimation](https://www.open3d.org/docs/0.7.0/python_api/open3d.geometry.simplify_quadric_decimation.html) method, which ultimately derives from a mathematical technique called [Quadric Error Metric Decimation](https://www.mgarland.org/files/papers/quadrics.pdf). 
 
-
+### OBJ Export
 
 This function also offers the optional ability to save all the individual layer meshes, as well as the final combined mesh, as OBJ files by setting the `save_objs` argument to `True` and optionally passing the absolute file path to the directory where you want them saved as a string with the `obj_path` argument (otherwise it tries to put them in your default Downloads folder if one exists). These OBJ files are often useful for manual manipulation of the meshes in a program like [Blender](https://www.blender.org).
 
-
-
-
-
-
-
-
 ## Examples
+Below are some examples showcasing how to use the different options and what kind of results they produce.
+
+### Basic Usage
+
+Let's say we wanted to make a rough approximation of the space taken up by the right DNp01 neuron from the `brain_and_nerve_cord` datastack. In neuroglancer, you could create a single annotation layer and drop a number of points all over the surface of the neuron, [like this](https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/5339754808213504). Then you could feed that link into the function along with the name of the datastack and the location on a bucket you have write access for where you want the mesh volume to be stored (this bucket path will replace the dummy string in the example below).
+
+INPUT:
+```
+import tracertools as tt
+
+link = tt.make_mesh_from_points(
+    datastack = "brain_and_nerve_cord",
+    share_url = "https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/5339754808213504",
+    bucket_path = "bucket://location/of/volume/folder",
+)
+
+print(link)
+```
+
+If everything worked correctly, you should end up with a neuroglancer url as the output. This link below has been adjusted slightly to frame the spot we're interested in. By default it will be zoomed way out and set to a dorsal camera angle.
+
+OUTPUT:
+```
+https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/5084604659138560
+```
+
+### Multiple Submeshes
+
+As you can see, the result of the basic method is somewhat jagged and rough and contains a lot of "webbing" - undesired connections between the branches. While the triangulation process used in this function can trim some of this, it becomes more difficult the closer the branches are, and the shallower the angle between them.  
+
+<div align="center" style="max-width: 50%; margin: 0 auto;">
+<img src="https://raw.githubusercontent.com/jaybgager/tracertools/refs/heads/main/readme_images/mesher_example_01.png" alt="mesher_example_01" width=50%>
+
+Yellow annotation points show the originalpoint cloud for comparison.
+</div>
+
+To fix this, we can split our original annotation layer into multiple separate layers, each one covering one branch of the arbor [like this](https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/6485078000009216). Make sure these point clouds overlap with those from at least one other layer, so the mesher can join all the submeshes properly. Swapping this url out for the one in the original code gives us [a mesh](https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/4705734118342656) that's much tighter (link adjusted to show original mesh in yellow, new in red).
+
+<div align="center" style="max-width: 50%; margin: 0 auto;">
+<img src="https://raw.githubusercontent.com/jaybgager/tracertools/refs/heads/main/readme_images/mesher_example_02.png" alt="mesher_example_02" width=50%>
+
+The original mesh is shown here in yellow, new in red for comparison.
+</div>
+
+### Smoothing
+
+Despite tightening the mesh up, the above approach looks rather jagged. This is where smoothing can be helpful. The following code does the same adds a single smoothing pass to the final mesh. To smooth each submesh before merging them, you can instead use the `smooth_submesh` argument in the same way.
+
+INPUT:
+```
+import tracertools as tt
+
+link = tt.make_mesh_from_points(
+    datastack = "brain_and_nerve_cord",
+    share_url = "https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/6485078000009216",
+    bucket_path = "bucket://location/of/volume/folder",
+    smooth_mesh = 1,
+)
+
+print(link)
+```
+
+
 
 ### Example 1 Title
 
 INPUT:
-`` `
+```
 import tracertools as tt
 
 variable = tt.function_name(
@@ -141,9 +198,117 @@ variable = tt.function_name(
 )
 
 print(variable)
-`` `
+```
 
 OUTPUT:
-`` `
+```
 output1
-`` `
+```
+
+### Example 1 Title
+
+INPUT:
+```
+import tracertools as tt
+
+variable = tt.function_name(
+    argument1 = value1
+)
+
+print(variable)
+```
+
+OUTPUT:
+```
+output1
+```
+
+### Example 1 Title
+
+INPUT:
+```
+import tracertools as tt
+
+variable = tt.function_name(
+    argument1 = value1
+)
+
+print(variable)
+```
+
+OUTPUT:
+```
+output1
+```
+
+### Example 1 Title
+
+INPUT:
+```
+import tracertools as tt
+
+variable = tt.function_name(
+    argument1 = value1
+)
+
+print(variable)
+```
+
+OUTPUT:
+```
+output1
+```
+
+### Example 1 Title
+
+INPUT:
+```
+import tracertools as tt
+
+variable = tt.function_name(
+    argument1 = value1
+)
+
+print(variable)
+```
+
+OUTPUT:
+```
+output1
+```
+
+### Example 1 Title
+
+INPUT:
+```
+import tracertools as tt
+
+variable = tt.function_name(
+    argument1 = value1
+)
+
+print(variable)
+```
+
+OUTPUT:
+```
+output1
+```
+
+### Example 1 Title
+
+INPUT:
+```
+import tracertools as tt
+
+variable = tt.function_name(
+    argument1 = value1
+)
+
+print(variable)
+```
+
+OUTPUT:
+```
+output1
+```
