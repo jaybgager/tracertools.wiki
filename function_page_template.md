@@ -2,12 +2,12 @@
 Description
 
 **Arguments:**
-* **argument1** (type, mandatory)
+* `argument1` (type, mandatory)
   * description
 
 
 **Returns:**
-* **return1** (type)
+* `return1` (type)
   * description
 
 ## Examples
