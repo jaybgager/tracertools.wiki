@@ -106,7 +106,7 @@ Prior to the creation of the autotightener, manual alpha value passing was often
 
 ### Smoothing
 
-The results of the default mesh generation can look a little jagged sometimes. While this may be more accurate to the geometry of the original point cloud, it's often not necessary or desired. To soften this effect, smoothing can be used with the `smooth_mesh` and 'smooth_submesh` arguments. The integer you feed in is the number of smoothing passes the function will put the mesh through. Generally it's not recommended to do more than 1 or maybe 2, as higher numbers may produce distorted results.
+The results of the default mesh generation can look a little jagged sometimes. While this may be more accurate to the geometry of the original point cloud, it's often not necessary or desired. To soften this effect, smoothing can be used with the `smooth_mesh` and `smooth_submesh` arguments. The integer you feed in is the number of smoothing passes the function will put the mesh through. Generally it's not recommended to do more than 1 or maybe 2, as higher numbers may produce distorted results.
 
 The smoothing in this function uses trimesh's baked-in [smoothing.filter_taubin() method](https://trimesh.org/trimesh.smoothing.html), which uses [laplacian smoothing](https://en.wikipedia.org/wiki/Laplacian_smoothing) with [taubin filtering](https://mtex-toolbox.github.io/taubinFilter.html) - a process I won't pretend to understand, but which has so far produced good results.
 
