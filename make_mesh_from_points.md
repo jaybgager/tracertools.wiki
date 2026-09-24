@@ -185,130 +185,53 @@ link = tt.make_mesh_from_points(
 print(link)
 ```
 
+This time the results are fairly similar, but you can see in [this link](https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/5570616078368768) where the smoothed mesh (in red) has grown or shrunk various parts of the previous mesh (in yellow) in order to smooth the jagged edges.
 
+<div align="center" style="max-width: 50%; margin: 0 auto;">
+<img src="https://raw.githubusercontent.com/jaybgager/tracertools/refs/heads/main/readme_images/mesher_example_03.png" alt="mesher_example_03" width=50%>
 
-### Example 1 Title
+Spots where the smoothed mesh grew are red, spots where it shrank are yellow.
+</div>
 
-INPUT:
-```
-import tracertools as tt
+As you can see in [this comparison link](https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/6134467538714624), smoothing the submeshes produces a very similar result to smoothing the final mesh. The effects are usually most noticeable around the joints between submeshes, as shown in the image below where the submesh smoothing is in red and the final mesh smoothing in yellow.
 
-variable = tt.function_name(
-    argument1 = value1
-)
+<div align="center" style="max-width: 50%; margin: 0 auto;">
+<img src="https://raw.githubusercontent.com/jaybgager/tracertools/refs/heads/main/readme_images/mesher_example_04.png" alt="mesher_example_04" width=50%>
 
-print(variable)
-```
+Submesh smoothing (red) is tighter at joints than final mesh smoothing (yellow).
+</div>
 
-OUTPUT:
-```
-output1
-```
-
-### Example 1 Title
+### Decimation
+Decimation can help reduce the redundant vertices leftover from the initial mesh generation, submesh joining, and smoothing. To use it, pass a value between 0.0 and 1.0 with the `decimate_meh` or `decimate_submesh` arguments. This will attempt to reduce the total number of faces in the mesh to whatever proportion you chose. For example, passing a decimation value of 0.3 for a mesh with 100 faces would try to reduce it to 30 faces (100 initial faces * 0.3 decimation value = 30 final faces). If the number of faces is too low to produce a watertight mesh, the function will default to the lowest number that succeeds. For this reason, it's often useful to try a low value first - like 0.1 - to see what the maximum reduction looks like, then gradually raise the decimation value until you're happy with the result. If we use out earlier example, the code looks like this:
 
 INPUT:
 ```
 import tracertools as tt
 
-variable = tt.function_name(
-    argument1 = value1
+link = tt.make_mesh_from_points(
+    datastack = "brain_and_nerve_cord",
+    share_url = "https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/6485078000009216",
+    bucket_path = "bucket://location/of/volume/folder",
+    decimate_mesh = 0.1,
 )
 
-print(variable)
+print(link)
 ```
 
-OUTPUT:
+The output will include a link, but also a message that lets you know how many faces the final product has. For our code above, it looks like this:
+
 ```
-output1
-```
-
-### Example 1 Title
-
-INPUT:
-```
-import tracertools as tt
-
-variable = tt.function_name(
-    argument1 = value1
-)
-
-print(variable)
+Mesh decimation successful. 1094 faces reduced to 802 faces.
 ```
 
-OUTPUT:
-```
-output1
-```
+As you can see in [this link](https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/4726227319914496), despite a 26% reduction in the total number of faces for the decimated mesh (red), the visual appearance is nearly identical to the original (in yellow). Decimating the submeshes instead can produce a more noticeable difference, particularly around the joints like with smoothing. 
 
-### Example 1 Title
+>![NOTE]
+>Currently a bug exists where extreme decimation of submeshes can pull their boundaries too far apart to join, resulting ins a "Not all meshes are volumes!" ValueError. For this reason, final mesh decimation is recommended until a failsafe can be implemented.
 
-INPUT:
-```
-import tracertools as tt
+### Good Mesh Construction
+You may have noticed throughout these examples that the mesh was jagged, inconsistent, and somewhat inaccurate. This is largely because the original points were placed very haphazardly. When laying down points to create your meshes, try as much as possible to break the mesh down into nearly-convex sub-shapes with minimal bending or concavity. Likewise, try to place many points spread evenly apart. For neuritees, which often take the form of long, arcing cylinders, try placing the points in "rings" around the path, making a new sub-shape whenever the path bends more than a little bit. This will help preserve as much of the original curvature as possible. 
 
-variable = tt.function_name(
-    argument1 = value1
-)
+Also, it's better to cap long, thin structures like these off at the end with a final "ring" of 3 points in a triangle about half the size of the previous ring, rather than leaving the end as a blunt circle that can cause concavity issues or a single point that can be removed entirely during decimation or smoothing operations.
 
-print(variable)
-```
-
-OUTPUT:
-```
-output1
-```
-
-### Example 1 Title
-
-INPUT:
-```
-import tracertools as tt
-
-variable = tt.function_name(
-    argument1 = value1
-)
-
-print(variable)
-```
-
-OUTPUT:
-```
-output1
-```
-
-### Example 1 Title
-
-INPUT:
-```
-import tracertools as tt
-
-variable = tt.function_name(
-    argument1 = value1
-)
-
-print(variable)
-```
-
-OUTPUT:
-```
-output1
-```
-
-### Example 1 Title
-
-INPUT:
-```
-import tracertools as tt
-
-variable = tt.function_name(
-    argument1 = value1
-)
-
-print(variable)
-```
-
-OUTPUT:
-```
-output1
-```
+Speaking of decimation and smoothing: these processes usually shrink the overall boundaries by a bit, so it's a good habit to place your points a bit outside the area you want to enclose with the mesh, creating some "padding" for the smoothing and decimation to chew through. This will also help create clean transitions at submesh joints.
