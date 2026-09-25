@@ -1,3 +1,6 @@
+>[!WARNING]
+>Existing files or folders in the destination folder with the same name as files or folders in the source folder will be overwritten. 
+
 This function copies a folder from one location to another on a [cloudfiles](https://pypi.org/project/cloud-files/)-managed S3-style bucket. Requires permission to write to the bucket. 
 
 **Arguments:**
@@ -20,6 +23,3 @@ tt.bucket_copy_folder(
 ```
 
 This will copy the contents of the `source_path` folder into a new folder created with the `dest_path` argument.
-
->[!WARNING]
->Existing files or folders in the destination folder with the same name as files or folders in the source folder will be overwritten. 
