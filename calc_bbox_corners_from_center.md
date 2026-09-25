@@ -9,7 +9,7 @@ Calculates the corner point coordinates of a bounding box using specified dimens
 
 **Returns:**
 * `corners` (list of 2 lists of 3 integers)
-  * coordinates of the corner points as [[Xmin,Ymin,Zmin],[Xmax,Ymax,Zmax]]
+  * coordinates of the corner points as `[[Xmin,Ymin,Zmin],[Xmax,Ymax,Zmax]]`
 
 ## Examples
 Let's say we wanted to make a 3000x3000x200 voxel bounding box around the T2 Blowout swamp in the `brain_and_nerve_cord` dataset, [centered on the point [102037, 179634, 3423]](https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/6382602932453376).
