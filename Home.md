@@ -103,28 +103,27 @@ Below are brief descriptions of each function in the tracertools package. For de
 * [get_seg_3d_volume](https://github.com/jaybgager/tracertools/wiki/get_seg_3d_volume) - gets the 3D volume of a segment ID in cubic micrometers, uses cached L2 node data
 * [get_seg_changelog](https://github.com/jaybgager/tracertools/wiki/get_seg_changelog) - gets the changelog for a segment ID as a Pandas DataFrame object
 * [get_seg_details](https://github.com/jaybgager/tracertools/wiki/get_seg_details) - gets the current seg ID, 3D volume in cubic micrometers, cable length, and synapse count for a list of seg IDs as a list of lists that can easily be fed into gsheet functions
-* [get_seg_edits](https://github.com/jaybgager/tracertools/wiki/get_seg_edits) - 
-* [get_seg_from_sv](https://github.com/jaybgager/tracertools/wiki/get_seg_from_sv) - 
-* [get_seg_skeletons](https://github.com/jaybgager/tracertools/wiki/get_seg_skeletons) - 
-* [get_svs_from_seg](https://github.com/jaybgager/tracertools/wiki/get_svs_from_seg) - 
-* [get_supported_configs](https://github.com/jaybgager/tracertools/wiki/get_supported_configs) - 
-* [gsheet_add_column](https://github.com/jaybgager/tracertools/wiki/gsheet_add_column) - 
-* [gsheet_add_row](https://github.com/jaybgager/tracertools/wiki/gsheet_add_row) - 
-* [gsheet_add_seg_details](https://github.com/jaybgager/tracertools/wiki/gsheet_add_seg_details) - 
-* [gsheet_get_col_as_list](https://github.com/jaybgager/tracertools/wiki/gsheet_get_col_as_list) - 
-* [gsheet_get_tab_as_df](https://github.com/jaybgager/tracertools/wiki/gsheet_get_tab_as_df) - 
-* [host_ng_volume_locally](https://github.com/jaybgager/tracertools/wiki/host_ng_volume_locally) - 
-* [make_anno_layer](https://github.com/jaybgager/tracertools/wiki/make_anno_layer) - 
-* [make_bucket_volume_from_obj](https://github.com/jaybgager/tracertools/wiki/make_bucket_volume_from_obj) - 
-* [make_color_list](https://github.com/jaybgager/tracertools/wiki/make_color_list) - 
-* [make_edits_link](https://github.com/jaybgager/tracertools/wiki/make_edits_link) - 
-* [make_local_volume_from_obj](https://github.com/jaybgager/tracertools/wiki/make_local_volume_from_obj) - 
-* [make_mesh_from_points](https://github.com/jaybgager/tracertools/wiki/make_mesh_from_points) - 
-* [make_mesh_from_points_experimental](https://github.com/jaybgager/tracertools/wiki/make_mesh_from_points_experimental) - 
-* [make_ng_link](https://github.com/jaybgager/tracertools/wiki/make_ng_link) - 
-* [make_objs_from_state_file](https://github.com/jaybgager/tracertools/wiki/make_objs_from_state_file) - 
-* [make_point_cloud_from_state_file](https://github.com/jaybgager/tracertools/wiki/make_point_cloud_from_state_file) - 
-* [make_volume_mesh_from_state_file](https://github.com/jaybgager/tracertools/wiki/make_volume_mesh_from_state_file) - 
-* [make_volume_packaging](https://github.com/jaybgager/tracertools/wiki/make_volume_packaging) - 
+* [get_seg_edits](https://github.com/jaybgager/tracertools/wiki/get_seg_edits) - gets a DataFrame of all the changes made to a single segment ID
+* [get_seg_from_sv](https://github.com/jaybgager/tracertools/wiki/get_seg_from_sv) - gets a segment ID using a supervoxel ID and datastack name
+* [get_seg_skeletons](https://github.com/jaybgager/tracertools/wiki/get_seg_skeletons) - gets a list of Osteoid-format skeleton objects for a list of segment IDs
+* [get_svs_from_seg](https://github.com/jaybgager/tracertools/wiki/get_svs_from_seg) - gets all supervoxel IDs belonging to a single segment ID
+* [get_supported_configs](https://github.com/jaybgager/tracertools/wiki/get_supported_configs) - get a list of the names of all datastacks currently supported with a tracertools config dictionary
+* [gsheet_add_column](https://github.com/jaybgager/tracertools/wiki/gsheet_add_column) - writes a Python list to a column in a Google sheet
+* [gsheet_add_row](https://github.com/jaybgager/tracertools/wiki/gsheet_add_row) - writes a Python list to a row in a Google sheet
+* [gsheet_add_seg_details](https://github.com/jaybgager/tracertools/wiki/gsheet_add_seg_details) - for a Google sheet with a column of segment IDs, fills in columns of 3D volume, cable length, synapse count, and proofreading status
+* [gsheet_get_col_as_list](https://github.com/jaybgager/tracertools/wiki/gsheet_get_col_as_list) - makes a Python list out of a Google Sheet column
+* [gsheet_get_tab_as_df](https://github.com/jaybgager/tracertools/wiki/gsheet_get_tab_as_df) - makes a Pandas DataFrame out of a Google sheet tab
+* [host_ng_volume_locally](https://github.com/jaybgager/tracertools/wiki/host_ng_volume_locally) - host a locally-stored neuroglancer volume, useful for testing mesh-related projects without bucket access
+* [make_anno_layer](https://github.com/jaybgager/tracertools/wiki/make_anno_layer) - convert a list of annotation coordinates into a neuroglancer layer JSON dictionary for use in building NG states, works with any combo of point, line, bbox, sphere/ellipsoid, and polyline
+* [make_bucket_volume_from_obj](https://github.com/jaybgager/tracertools/wiki/make_bucket_volume_from_obj) - creates a single-res legacy mesh volume on a bucket out of a local OBJ file
+* [make_color_list](https://github.com/jaybgager/tracertools/wiki/make_color_list) - generates a list of color hexadecimal values spaced evenly around a hue wheel for maximum difference with an option for alternating light and dark at high numbers, useful for labeling
+* [make_edits_link](https://github.com/jaybgager/tracertools/wiki/make_edits_link) - creates neuroglancer share url with all edits for a segment ID as line annotations
+* [make_local_volume_from_obj](https://github.com/jaybgager/tracertools/wiki/make_local_volume_from_obj) - makes a single-res legacy mesh neuroglancer volume locally from an OBJ file
+* [make_mesh_from_points](https://github.com/jaybgager/tracertools/wiki/make_mesh_from_points) - generates a bucket-hosted single-res legacy mesh neuroglancer volume from a share url with at least one point annotation layer and creates a share url with the mesh as output
+* [make_ng_link](https://github.com/jaybgager/tracertools/wiki/make_ng_link) - utility tool that generates a neuroglancer share link by feeding in datastack name, optionally allows passing segment IDs, custom colors, annotation layer dictionaries, custom meshes, and toggling region meshes if they exist
+* [make_objs_from_state_file](https://github.com/jaybgager/tracertools/wiki/make_objs_from_state_file) - creates local mesh OBJ files from a local neuroglancer JSON state file with one or more point annotation layers
+* [make_point_cloud_from_state_file](https://github.com/jaybgager/tracertools/wiki/make_point_cloud_from_state_file) - creates local point cloud OBJ file from a local neuroglancer JSON state file with a point annotation layer
+* [make_volume_mesh_from_state_file](https://github.com/jaybgager/tracertools/wiki/make_volume_mesh_from_state_file) - creates a local single-res legacy mesh neuroglancer volume from a local JSON state file with a point annotation layer
+* [make_volume_packaging](https://github.com/jaybgager/tracertools/wiki/make_volume_packaging) - utility function to create the necessary local file structure for a neuroglancer volume containing single-res legacy meshes
 * [triage_segs](https://github.com/jaybgager/tracertools/wiki/triage_segs) - 
 * [visualize_skeletons](https://github.com/jaybgager/tracertools/wiki/visualize_skeletons) - 
