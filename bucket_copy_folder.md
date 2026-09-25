@@ -22,4 +22,4 @@ tt.bucket_copy_folder(
 This will copy the contents of the `source_path` folder into a new folder created with the `dest_path` argument.
 
 >[!WARNING]
->Passing the name of an existing folder for the final directory in the `dest_path` argument will overwrite that folder, deleting anything currently inside, not simply move the new files into it. 
+>Existing files or folders in the destination folder with the same name as files or folders in the source folder will be overwritten. 
