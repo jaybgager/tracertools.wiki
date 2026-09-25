@@ -125,5 +125,5 @@ Below are brief descriptions of each function in the tracertools package. For de
 * [make_point_cloud_from_state_file](https://github.com/jaybgager/tracertools/wiki/make_point_cloud_from_state_file) - creates local point cloud OBJ file from a local neuroglancer JSON state file with a point annotation layer
 * [make_volume_mesh_from_state_file](https://github.com/jaybgager/tracertools/wiki/make_volume_mesh_from_state_file) - creates a local single-res legacy mesh neuroglancer volume from a local JSON state file with a point annotation layer
 * [make_volume_packaging](https://github.com/jaybgager/tracertools/wiki/make_volume_packaging) - utility function to create the necessary local file structure for a neuroglancer volume containing single-res legacy meshes
-* [triage_segs](https://github.com/jaybgager/tracertools/wiki/triage_segs) - 
-* [visualize_skeletons](https://github.com/jaybgager/tracertools/wiki/visualize_skeletons) - 
+* [triage_segs](https://github.com/jaybgager/tracertools/wiki/triage_segs) - check to see if a list of segment IDs passes through known rough areas of a dataset
+* [visualize_skeletons](https://github.com/jaybgager/tracertools/wiki/visualize_skeletons) - creates a microviewer window to view the skeletons of a list of segment IDs, color coded for thickness
