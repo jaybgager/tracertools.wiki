@@ -1,4 +1,4 @@
-This function deletes a file on a [cloudfiles](https://pypi.org/project/cloud-files/)-managed S3-style bucket. This requires write access to the bucket.
+This function deletes a file on a [cloudfiles](https://pypi.org/project/cloud-files/)-managed S3-style bucket. Requires permission to write to the bucket.
 
 **Arguments:**
 * `file_path` (string, mandatory)
