@@ -9,6 +9,7 @@ Uploads a file onto a [cloudfiles](https://pypi.org/project/cloud-files/)-manage
 * `bucket_path` (string, mandatory)
   * the absolute path on the bucket to the folder where you want to upload the file
   * must include file extension if one was present in original
+  * this will create new folders where none exist
 
 ## Example
 
