@@ -8,8 +8,9 @@ This function calculates all the points at which a skeleton intersects a mesh. T
 
 
 **Returns:**
-* `intersections` (list of (3)-shape numpy arrays of floats OR None)
-  * the intersection points between the skeleton and the mesh if any were found, otherwise returns None
+* `intersections` (varies, see description)
+  * a list of the intersection points between the skeleton and the mesh as a (3)-shape numpy arrays of floats if any were found
+  * if no intersections were found, returns `None` instead
 
 ## Example
 
