@@ -12,8 +12,8 @@ Calculates the intersection point of a line segment and a triangular plane if on
   * default of 0 rounds to nearest integer as this is fine for most neuroglancer uses
 
 **Returns:**
-* `result` ((3)-shape numpy array of floats OR None)
-  * if an intersection point is found, returns, otherwise returns None value
+* `result` (varies, see description)
+  * returns a (3)-shape numpy array of floats if an intersection is found, otherwise returns `None` value
 
 ## Examples
 
