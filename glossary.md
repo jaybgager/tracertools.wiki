@@ -3,11 +3,17 @@ Some terms used in the function descriptions are either uncommon or are used her
 ### backbone (neuron)
 A general collective term for the larger processes of a given neuron. Exact definitional criteria vary from source to source, but often requires microtubules to be visible in imaging where this is possible. Contrast to "twig". Frequently used as a proofreading standard for cell completion (e.g. `"backbone_proofread"`), as attaching every twig to a neuron is typically cost-prohibitive due to the difficulty and unnecessary due to biological redundancy between connected neurons.
 
+### bone
+A [skeleton](https://github.com/jaybgager/tracertools/wiki/glossary/skeleton)'s "bones" are the individual edges that connect its vertices. Synonymous with skeleton "edges". Summing the lengths of a skeleton's bones gives you its [cable length](https://github.com/jaybgager/tracertools/wiki/glossary/cable-length). Bones are usually stored as pairs of endpoint coordinates, but may sometimes be stored as pairs of index numbers that refer to a list of vertices. They're represented in neuroglancer by line annotations.
+
 ### break
 A segmentation error where the path of a neuronal process ends prematurely. Factors that increase the chances are thin diameter of the process and 2D imaging errors like dislocations, missing data, warping, or blurred focus. Often distinguishable in 3D by an abrupt end to a process with no tapering or branching, sometimes accompanied by jagged mesh (potentially with concavities) at the break site. Requires manual merging with the missing process(es) by a proofreader. with Contrast with "merger".
 
 ### bucket
 A server where files can be stored and accessed remotely. Often used for publicly hosting neuroglancer volumes containing meshes, annotation layers, or electron microscope (EM) image layers. Can also be used to host data tables for things like cell type labels, proofreading status, or synapse data. The functions that begin with the prefix `bucket_` relate to reading from and writing to buckets using the [cloudfiles](https://github.com/seung-lab/cloud-files) Python package.
+
+### cable length
+A segment's cable length is the sum of the lengths of the [bones](https://github.com/jaybgager/tracertools/wiki/glossary/bones) in the segment's skeleton. Generally this information is given in nanometers. It's often used alongside information like 3D volume and synapse counts to rank neurons by size or compare a neuron at various stages of proofreading.
 
 ### CAVE
 Connectome Annotation Versioning Engine, the software used to manage and interact with backend information about datastacks . This is done with the [caveclient](https://github.com/CAVEconnectome/CAVEclient) Python package, thorough documentation for which can be found [here](https://caveclient.readthedocs.io/en/latest/).
@@ -32,10 +38,13 @@ All the data associated with a particular project associated with a given datase
 This can include aligned EM images, 3D segmentation data, and tables of information for things like synapses, cell type labels, or nucleus locations. It may also include neuron skeletons, neuropil mesh layers, and other stack-specific information. This term is sometimes used interchangeably with "dataset" in other media, but won't be here.
 
 ### edge (graph)
-A general term for the connection between two nodes in a graph. This could be a synapse between neurons, a connection between supervoxels in the same segment, or a link between two vertices of a mesh. Often stored as two numbers that in some way reference the ID or position of their endpoints in a list. 
+A general term for the connection between two nodes in a graph. This could be a synapse, a link between supervoxels in the same segment, or the overall connectivity between two neurons. Edges are often stored as two numbers that in some way reference the ID of their endpoints in a list or as sets of spatial coordinates. They may also store information about direction (whether a relationship between the two nodes goes one way or both, as is the case with a synapse) or weight (how strong a connection the two nodes have, important when looking at overall connectivity).
 
 ### edge (mesh)
 The lines connecting a mesh's vertices, representing the places where the mesh surface changes direction. Stored as pairs of index numbers pointing to the position of their endpoints in the mesh's list of vertices (e.g. [vertex A index #, vertex B index #])
+
+### edge (skeleton)
+Synonymous with [bone](https://github.com/jaybgager/tracertools/wiki/glossary/bone).
 
 ### face
 The flat planes that make up the surface of a 3D mesh. Can be any shape, but generally stored as triangles (sometimes called "tris") for rendering and mathematical analysis purposes. Can be stored either as lists/arrays of 3 points or 3 edges, depending on usage. May also be associated with a normal.
@@ -107,6 +116,9 @@ The term "segment" refers to a group of supervoxels and how they're conencted to
 The term "segmentation" is a bit more broad, and can refer to either the entire set of all segments in a datastack (e.g. the "segmentation layer" in neuroglancer), or to the current way in which a segment is constructed for a particular structure (e.g. "the segmentation of a neuron").
 
 Both "segment" and "segmentation" are often used casually to refer to the 3D mesh in a neuroglancer window, though this is technically inaccurate. The mesh is actually a simplified, smoothed rendering of the true segmentation, which would have a more jagged, blocky, "voxellated" look to it if rendered in 3D. However, this usage is still accurate when looking at the segmentation overlay in the 2D view, which preserves the true shape of each supervoxel.
+
+### skeleton
+A segment's "skeleton" refers to a programmatically-generated representation of it as a series of vertices connected by edges (often called [bones](https://github.com/jaybgager/tracertools/wiki/glossary/bone)). Structurally, this is stored as a list or array of pairs of endpoint coordinates for each bone. This structure is much simpler to store and faster to run analysis on for a number of tasks. The sum of a skeleton's bones is its [cable length](https://github.com/jaybgager/tracertools/wiki/glossary/cable-length). Within tracertools functions, skeletons are generated with the [osteoid](https://pypi.org/project/osteoid) Python package. Skeletons are often rendered in neuroglancer as a series of line annotations, but may also be viewed using microviewer with the [visualize_skeletons](https://github.com/jaybgager/tracertools/wiki/visualize_skeletons) tracertools function.
 
 ### split
 An edit operation in neuroglancer that separates one segment into two new segments. This is usually done with an automated tool, and is typically associated with multiple line annotations generated by said tool. Typically used to separate two structures that belong to different neurons (see "merger"). Contrast with "merge".
