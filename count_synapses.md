@@ -25,7 +25,7 @@ INPUT:
 import tracertools as tt
 
 synapses = tt.count_synapses(
-    datastack="brain_and_nerve_cord", 
+    datastack = "brain_and_nerve_cord", 
     seg_ids = [
         720575940380068115, # nucleus, no synapses #
         720575941609391725, # rough unproofread cell, some synapses #
@@ -48,7 +48,7 @@ INPUT:
 import tracertools as tt
 
 synapses = tt.count_synapses(
-    datastack="brain_and_nerve_cord", 
+    datastack = "brain_and_nerve_cord", 
     seg_ids = [
         720575940380068115, # nucleus, no synapses #
         720575941609391725, # rough unproofread cell, some synapses #
