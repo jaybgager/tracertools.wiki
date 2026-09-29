@@ -2,7 +2,7 @@ This function checks if a list of segment IDs have been marked as "proofread" or
 
 **Arguments:**
 * `datastack` (string, mandatory)
-  * the name of the CAVE datastack the segment ids are from (e.g. "brain_and_nerve_cord")
+  * the name of the CAVE datastack the segment IDs are from (e.g. "brain_and_nerve_cord")
 * `seg_ids` (list of integers, mandatory)
   * a list of segment IDs to check the proofreading status of
 
