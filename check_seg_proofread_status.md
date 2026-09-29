@@ -1,4 +1,4 @@
-Description
+This function checks if a list of segment IDs have been marked as "proofread" or not in a datastack's official proofreading table.
 
 **Arguments:**
 * `datastack` (string, mandatory)
