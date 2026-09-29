@@ -2,7 +2,7 @@ Checks a list of segment IDs to see which are current and which are outdated.
 
 **Arguments:**
 * `datastack` (string, mandatory)
-  * the name of the CAVE datastack the segment ids are from (e.g. "brain_and_nerve_cord")
+  * the name of the CAVE datastack the segment IDs are from (e.g. "brain_and_nerve_cord")
 * `seg_ids` (list of integers, mandatory)
   * a list of segment IDs to check the freshness of
 
