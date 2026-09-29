@@ -21,19 +21,19 @@ import tracertools as tt
 
 # this part gets the skeleton for a given segment
 skel = tt.get_seg_skeletons(
-    datastack="brain_and_nerve_cord",
-    seg_ids=[720575941526718564],
+    datastack = "brain_and_nerve_cord",
+    seg_ids = [720575941526718564],
 )[0]
 
 # this part gets the list of individual skeleton edges, or "bones", from the skeleton
 bone_list = tt.get_bones(
-    datastack="brain_and_nerve_cord", 
-    skeleton=skel,
+    datastack = "brain_and_nerve_cord", 
+    skeleton = skel,
 )
 
 # this part gets a list of all the mesh's faces, or "triangles"
 triangles = tt.get_mesh_triangles(
-    volume_path="https://c10s.pni.princeton.edu/tracers/examples/banc_mesh_01|neuroglancer-precomputed:"
+    volume_path = "https://c10s.pni.princeton.edu/tracers/examples/banc_mesh_01|neuroglancer-precomputed:"
 )
 ```
 
@@ -42,8 +42,8 @@ Now that you have a list of bones and triangles, you can use the following code 
 INPUT:
 ```
 intersections = tt.calc_skeleton_mesh_intersect(
-    bones=bone_list, 
-    mesh_triangles=triangles,
+    bones = bone_list, 
+    mesh_triangles = triangles,
 )
 
 print(intersections)
