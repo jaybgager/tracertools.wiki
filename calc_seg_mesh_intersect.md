@@ -13,9 +13,9 @@ Calculates the points at which the skeletons of a list of segments intersect a m
   * setting this option to `True` will return a list of all the intersection points between the segment skeletons and the mesh if any exists
 
 **Returns:**
-* `results` (list of bools or list of coordinates)
-  * default behavior returns list of True/False values indicating whether each segment intersects the mesh
-  * if "return intersects" argument is set to True, instead returns list where each item is either a list of 3-item arrays of coordinates or a None value if no intersections exist e.g.:
+* `results` (varies, see description)
+  * default behavior returns list of boolean True/False values indicating whether each segment intersects the mesh
+  * if `return intersects` argument is set to `True`, instead returns a list where each item is either a list of 3-item arrays of coordinates or a None value if no intersections exist e.g.:
 
 ```
 [
