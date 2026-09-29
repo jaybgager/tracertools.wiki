@@ -40,9 +40,9 @@ INPUT:
 import tracertools as tt
 
 intersections = tt.calc_seg_mesh_intersect(
-    datastack="brain_and_nerve_cord", 
-    seg_ids=[720575941526718564,720575941524165453], 
-    mesh_address="https://c10s.pni.princeton.edu/tracers/examples/banc_mesh_01|neuroglancer-precomputed:",
+    datastack = "brain_and_nerve_cord", 
+    seg_ids = [720575941526718564,720575941524165453], 
+    mesh_address = "https://c10s.pni.princeton.edu/tracers/examples/banc_mesh_01|neuroglancer-precomputed:",
 )
 
 print(intersections)
@@ -60,10 +60,10 @@ INPUT:
 import tracertools as tt
 
 intersections = tt.calc_seg_mesh_intersect(
-    datastack="brain_and_nerve_cord", 
-    seg_ids=[720575941526718564,720575941524165453], 
-    mesh_address="https://c10s.pni.princeton.edu/tracers/examples/banc_mesh_01|neuroglancer-precomputed:",
-    return_intersects=True,
+    datastack = "brain_and_nerve_cord", 
+    seg_ids = [720575941526718564,720575941524165453], 
+    mesh_address = "https://c10s.pni.princeton.edu/tracers/examples/banc_mesh_01|neuroglancer-precomputed:",
+    return_intersects = True,
 )
 
 print(intersections)
