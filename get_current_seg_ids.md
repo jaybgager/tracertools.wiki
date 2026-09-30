@@ -28,6 +28,9 @@ Gets the most likely candidates for the current versions of a list of potentiall
 > [!NOTE]
 > When looped repeatedly in a short time, as might happen when using this function to update a spreadsheet of old IDs one line at a time, it can get throttled by the CAVE service due to repeatedly setting the client. Workarounds include batching, parallelization, or simply setting a sleep delay to lower the request rate below 60 requests per minute.
 
+> [!NOTE]
+> Extremely large neurons (e.g. the [CT1](https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/6197075344097280) cells in _Drosophila_) may exceed the request limit for the supervoxel query and cause an `HTTP 413 Client Error`.
+
 ## Examples
 The code below shows various ways to update three stale IDs `720575941473274509`, `720575941524660200`, and `720575941565377335` from the `brain_and_nerve_cord` datastack.
 
