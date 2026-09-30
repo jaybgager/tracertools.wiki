@@ -1,4 +1,4 @@
-Gets the official metadata information for a specific CAVE datastack directly from the publisher of the datastack.
+This function gets the official metadata information for a specific CAVE datastack directly from the publisher of the datastack.
 
 **Arguments:**
 * `datastack` (string, mandatory)
