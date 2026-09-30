@@ -1,10 +1,10 @@
-Get all the data for a specific table in a specific CAVE datastack as a pandas dataframe. Some tables may have limits on the number of rows you can pull at once. Filtering requests (e.g. asking for just the data related to a single segment ID) is planned for a future update, but has not yet been implemented.
+Get all the data for a specific table in a specific CAVE datastack as a pandas dataframe. Some tables may have limits on the number of rows you can pull at once. You can find a list of all the tables associated with a particular datastack using the [get_cave_stack_tables](https://github.com/jaybgager/tracertools/wiki/get_cave_stack_tables) function. Filtering requests (e.g. asking for just the data related to a single segment ID) is planned for a future update, but has not yet been implemented.
 
 **Arguments:**
 * `datastack` (string, mandatory)
   * the name of the CAVE datastack the table belongs to
 * `table_name` (string, mandatory)
-  * the name of the table you want information for
+  * the name of the table you want
 
 **Returns:**
 * `table_df` (Pandas DataFrame object)
