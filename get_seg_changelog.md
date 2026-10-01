@@ -28,3 +28,5 @@ cl_df.head()
 OUTPUT:
 
 <img src="https://raw.githubusercontent.com/jaybgager/tracertools/refs/heads/main/readme_images/get_seg_changelog_example.png" alt="get_seg_changelog_example">
+
+(this output has the username and id data redacted for privacy purposes)
