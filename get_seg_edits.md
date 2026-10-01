@@ -54,5 +54,7 @@ OUTPUT:
 
 <img src="https://raw.githubusercontent.com/jaybgager/tracertools/refs/heads/main/readme_images/get_seg_edits_example.png" alt="get_seg_edits_example">
 
+(user ID column has been redacted for privacy in this example)
+
 > [!NOTE]
 > When looped repeatedly in a short time, as might happen when using this to get the edit histories for each item in a long list of segment IDs, this function can get throttled by the [CAVE](https://github.com/jaybgager/tracertools/wiki/glossary#cave--caveclient) service due to repeatedly setting the client. An update for batch submission is planned for the future, but for now, keep the request rate below 60/min.
