@@ -123,6 +123,9 @@ A ray (line with a direction) aimed perpendicular (sometimes referred to as "ort
 ### numpy / np / numpy array
 A Python package commonly used for various data storage and mathematical tasks, often abbreviated as "np". Numpy [arrays](https://github.com/jaybgager/tracertools/wiki/glossary#array) are similar to lists, but are faster to access and run analysis on at the cost of a more rigid structure. Because of this they're often used for backend data storage.
 
+### OBJ / Wavefront file
+[OBJ files](https://en.wikipedia.org/wiki/Wavefront_.obj_file) are a popular open file format for storing simple 3-dimensional meshes. Stores vertices as lists of x,y,z coordinates. Stores edges as pairs of index numbers referring to their endpoints' positions in the list of vertices. Stores faces as trios of index numbers referring to their corners' position in the list of vertices. Sometimes referred to as "Wavefront OBJ" after the [now-defunct company](https://en.wikipedia.org/wiki/Wavefront_Technologies) that first developed it.
+
 ### operation details table / opdeets
 This is a backend [CAVE](https://github.com/jaybgager/tracertools/wiki/glossary#cave--caveclient) table detailing each operation (split or merge) performed in a given datastack. It's similar to the [tabular changelog](https://github.com/jaybgager/tracertools/wiki/glossary#changelog--tabular-changelog), but contains more detailed edit information like point coordinates for the source and sink of each edit and the IDs of [chunkedgraph](https://github.com/jaybgager/tracertools/wiki/glossary#chunkedgraph--pychunkedgraph--pcg--cg) [edges](https://github.com/jaybgager/tracertools/wiki/glossary#edge-graph) created by each operation.
 
