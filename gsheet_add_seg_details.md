@@ -49,3 +49,6 @@ tt.gsheet_add_seg_details(
 You should now have a filled in sheet:
 
 <img src="https://raw.githubusercontent.com/jaybgager/tracertools/refs/heads/main/readme_images/gsheet_add_seg_details_example_final.png" alt="gsheet_add_seg_details_example_final">
+
+>[!NOTE]
+>This function writes one row at a time to allow for continuous monitoring for issues when running very large lists. The amount of time required for each segment's lookup processes varies with segment size, synapse number, and connection speed to the host servers. In particular getting the cable length requires skeletonizing the segments, which can take a minute or two per segment depending on size and whether that skeleton has already been cached recently. Time estimates for each segment will print out as they're fed into the skeletonization service. On average, a good starting point is to budget 20-30 seconds for each segment to run. An option for batch submission is planned for the future.
