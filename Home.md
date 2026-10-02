@@ -62,6 +62,21 @@ Then use pip to install the package from the Python Package Index (PyPI), like s
 pip install tracertools
 ```
 
+## Functions Requiring Credentials
+Several clusters of functions in this package integrate with other services that require you to setup some sort of credentials before use. These are detailed below.
+
+### Bucket Functions
+The functions used for reading from and writing to remote buckets require an existing S3-style bucket compatible with the [cloudfiles](https://pypi.org/project/cloud-files/) and [cloudvolume](https://pypi.org/project/cloud-volume/) packages. They also require the creation of a local security token to allow the tracertools package to interface with them programmatically. For a guide on how to set one up, check out the [Bucket Setup](https://github.com/jaybgager/tracertools/wiki/bucket_setup) page.
+
+### CAVE Functions
+The functions used for reading from backend [CAVE](https://github.com/jaybgager/tracertools/wiki/glossary#cave--caveclient) tables require a an accoutn with the CAVE service and a locally-saved security token before they can be used. For a guide on how to set this up, check out the [CAVE Setup](https://github.com/jaybgager/tracertools/wiki/cave_setup) page.
+
+### Google Sheets Functions
+The functions used for reading from and writing to Google sheets that begin with the `gsheet` prefix require a google OAuth token to be set up before they can be used. For a guide on how to do so, check out the [Google Sheets Setup](https://github.com/jaybgager/tracertools/wiki/gsheet_setup) page.
+
+> [!NOTE]
+> The use of OAuth tokens will likely be replaced by Google Service Accounts in the near future.
+
 ## Function Summaries
 Below are brief descriptions of each function in the tracertools package. For detailed guides on what each function can do and how to use them (with examples), click their links.
 
