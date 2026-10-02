@@ -10,7 +10,7 @@ Adds the data from a Python list as a column to a tab in a Google sheet using th
 * `tab_name` (string, mandatory)
   * the name of the tab you want to update within the google sheet
   * "tab" is an informal term, officially these are called "worksheets" within Google's documentation
-* `argument1` (list, mandatory)
+* `col_name` (list, mandatory)
   * a list of values that you want to append as a column to the end of the current data in the sheet
   * be aware that large integers passed may sometimes be converted to scientific notation
   * it's recommended to pass all data to the spreadsheet as strings if possible to avoid this
