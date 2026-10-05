@@ -156,7 +156,7 @@ As you can see, the result of the basic method is somewhat jagged and rough and 
 <div align="center" style="max-width: 50%; margin: 0 auto;">
 <img src="https://raw.githubusercontent.com/jaybgager/tracertools/refs/heads/main/readme_images/mesher_example_01.png" alt="mesher_example_01" width=50%>
 
-Yellow annotation points show the originalpoint cloud for comparison.
+Yellow annotation points show the original point cloud for comparison.
 </div>
 
 To fix this, we can split our original annotation layer into multiple separate layers, each one covering one branch of the arbor [like this](https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/6485078000009216). Make sure these point clouds overlap with those from at least one other layer, so the mesher can join all the submeshes properly. Swapping this url out for the one in the original code gives us [a mesh](https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/4705734118342656) that's much tighter (link adjusted to show original mesh in yellow, new in red).
@@ -169,7 +169,7 @@ The original mesh is shown here in yellow, new in red for comparison.
 
 ### Smoothing
 
-Despite tightening the mesh up, the above approach looks rather jagged. This is where smoothing can be helpful. The following code does the same adds a single smoothing pass to the final mesh. To smooth each submesh before merging them, you can instead use the `smooth_submesh` argument in the same way.
+Despite tightening the mesh up, the above approach looks rather jagged. This is where smoothing can be helpful. The following code adds a single smoothing pass to the final mesh. To smooth each submesh before merging them, you can instead use the `smooth_submesh` argument in the same way.
 
 INPUT:
 ```
@@ -235,3 +235,6 @@ You may have noticed throughout these examples that the mesh was jagged, inconsi
 Also, it's better to cap long, thin structures like these off at the end with a final "ring" of 3 points in a triangle about half the size of the previous ring, rather than leaving the end as a blunt circle that can cause concavity issues or a single point that can be removed entirely during decimation or smoothing operations.
 
 Speaking of decimation and smoothing: these processes usually shrink the overall boundaries by a bit, so it's a good habit to place your points a bit outside the area you want to enclose with the mesh, creating some "padding" for the smoothing and decimation to chew through. This will also help create clean transitions at submesh joints.
+
+### A Note About the PNI Bucket
+If you're attempting to write to a bucket on the PNI network while using a PNI connection (like eduroam), you have to make sure you've turned on the University's VPN (GlobalProtect). Otherwise this function will break when it tries to upload the mesh volume with the error `ValueError: IntervalTree: Null Interval objects not allowed in IntervalTree`.
