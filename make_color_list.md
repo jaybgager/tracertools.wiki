@@ -43,6 +43,8 @@ This produces the following colors:
 
 <img src="https://raw.githubusercontent.com/jaybgager/tracertools/refs/heads/main/readme_images/color_list_example_01.png" alt="color_list_example_01">
 
+These colors may seem light in value, particularly the green, but they're chosen for use on neuroglancer segments against a black background. The lighter value helps show surface definition with neuroglancer's default lighting engine.
+
 ### Alternating Brightness
 
 INPUT:
