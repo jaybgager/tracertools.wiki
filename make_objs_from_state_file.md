@@ -23,8 +23,8 @@ INPUT:
 import tracertools as tt
 
 tt.make_objs_from_state_file(
-    datastack="brain_and_nerve_cord",
-    json_path="/home/user/ng_states/state.json",
-    output_path="/home/user/ng_meshes",
+    datastack = "brain_and_nerve_cord",
+    json_path = "/home/user/ng_states/state.json",
+    output_path = "/home/user/ng_meshes",
 )
 ```
