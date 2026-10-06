@@ -17,6 +17,7 @@ This function generates a point cloud as an OBJ file from a specified point anno
 OBJ file will be created in chosen directory
 
 ## Example
+The code below will create a point cloud OBJ file in the `/home/user/point_clouds` directory called `annotation1.obj` using the annotation layer `annotation1` of the `state.json` file in the directory `/home/user/ng_states`.
 
 INPUT:
 ```
@@ -25,6 +26,7 @@ import tracertools as tt
 tt.make_point_cloud_from_state_file(
     datastack = "brain_and_nerve_cord",
     json_path = "/home/user/ng_states/state.json",
-    output_path = "/home/user/ng_meshes",
+    layer_name = "annotation1",
+    output_path = "/home/user/point_clouds",
 )
 ```
