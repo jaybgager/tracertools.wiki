@@ -18,6 +18,12 @@ The dimensions in nanometers used by the datastack's default viewer for a single
 ### volume_size
 The overall dimensions in voxels of the volume for the datastack's segmentation.
 
+### min_coord
+The minimum coordinate of the datastack's segmentation. Usually [0,0,0], but some datastacks may use an offset minimum for alignment with other data sets.
+
+### max_coord
+The maximum coordinate of the datastack's segmentation. Can be used along with the minimum to find the centerpoint.
+
 ### em_source_url
 The address where the electron microscope images used for the 2D layer in neuroglancer are hosted. This address can be pasted into the `source` field of a neuroglancer image layer to view the corresponding EM image stack, provided the user has read access.
 
