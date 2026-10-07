@@ -142,3 +142,6 @@ Below are brief descriptions of each function in the tracertools package. For de
 * [make_volume_packaging](https://github.com/jaybgager/tracertools/wiki/make_volume_packaging) - utility function to create the necessary local file structure for a neuroglancer volume containing single-res legacy meshes
 * [triage_segs](https://github.com/jaybgager/tracertools/wiki/triage_segs) - check to see if a list of segment IDs passes through known rough areas of a dataset
 * [visualize_skeletons](https://github.com/jaybgager/tracertools/wiki/visualize_skeletons) - creates a microviewer window to view the skeletons of a list of segment IDs, color coded for thickness
+
+## License
+The tracertools package is licensed under the GNU General Public License v3.0. See the [LICENSE](https://github.com/jaybgager/tracertools/blob/main/LICENSE) file for more details.
