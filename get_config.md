@@ -16,7 +16,7 @@ Each config dictionary will have the following keys:
 The dimensions in nanometers used by the datastack's default viewer for a single [voxel](https://github.com/jaybgager/tracertools/wiki/glossary#voxel). For a more detailed description, see the [glossary entry](https://github.com/jaybgager/tracertools/wiki/glossary#resolution).
 
 ### volume_size
-The overall dimensions in nanometers of the volume for the datastack's segmentation.
+The overall dimensions in voxels of the volume for the datastack's segmentation.
 
 ### em_source_url
 The address where the electron microscope images used for the 2D layer in neuroglancer are hosted. This address can be pasted into the `source` field of a neuroglancer image layer to view the corresponding EM image stack, provided the user has read access.
