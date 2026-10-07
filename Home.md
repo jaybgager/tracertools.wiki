@@ -49,7 +49,7 @@ fresh_ids = tt.get_current_seg_ids(
 
 ### Installing From the Python Package Index (PyPI)
 >[!WARNING]
->This installation guide is a placeholder and doesn't currently work. The tracertools package will be added to the Python Package Index (PyPI soon.
+>This installation guide is a placeholder and doesn't currently work. The tracertools package will be added to the Python Package Index (PyPI) soon.
 
 To install the tracertools package, open a terminal window and ensure that the Python environment you want to install it in is active. 
 
