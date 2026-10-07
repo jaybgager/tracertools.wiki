@@ -12,6 +12,12 @@ This function gets the in-house tracertools-format config dictionary for a given
 ## Config Keys
 Each config dictionary will have the following keys:
 
+### cave_id
+The official CAVE id number for the datastack as an integer.
+
+### publisher_description
+The official description of the datastack as given by its publisher, if one exists.
+
 ### resolution
 The dimensions in nanometers used by the datastack's default viewer for a single [voxel](https://github.com/jaybgager/tracertools/wiki/glossary#voxel). For a more detailed description, see the [glossary entry](https://github.com/jaybgager/tracertools/wiki/glossary#resolution).
 
