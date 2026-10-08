@@ -12,10 +12,22 @@ This function gets the in-house tracertools-format config dictionary for a given
 ## Config Keys
 Each config dictionary will have the following keys:
 
-### cave_id
-The official CAVE id number for the datastack as an integer.
+### dataset_name
+The name of the datastack's dataset.
 
-### publisher_description
+### alignment_name
+The back-end name of the datastack's alignment used in programmatic lookups and analysis. Usually all lowercase.
+
+### alignment_display_name
+The public-facing name of the datastack's alignment used for written materials. Often similar to alignment_name but with capitalization included.
+
+### alignment_id
+The official CAVE id number for the datastack's alignment as an integer.
+
+### alignment_description
+The official description of the datastack's alignment as given by its publisher, if one exists.
+
+### datastack description
 The official description of the datastack as given by its publisher, if one exists.
 
 ### resolution
@@ -70,7 +82,7 @@ The name of the column in the synapse table that contains the most likely neurot
 The name of the column in the synapse table that contains the cleft score calculation for a given synapse, if one is available. Often used as a rough metric for how reliable the automated detection of a given synapse is.
 
 ### cell_info_table_name
-The name of the information table for known cells in a dataset, if one exists.
+The name of the information table for known cells in a datastack, if one exists.
 
 ### soma_table_name
 The name of the table for detected somas / cell bodies, if one exists.
