@@ -12,6 +12,9 @@ This function gets the data from a Google sheet tab as a Pandas DataFrame object
   * "tab" is an informal term, officially these are called "worksheets" within Google's documentation
 * `has_headers` (boolean, optional, default=True)
   * if set to `False`, treats first row the same as the others and generates numeric column names for df
+* `oauth` (boolean, optional, default=False)
+  * by default this function assumes you want to use a google service account for authentication
+  * setting this to `True` attempts to use an OAuth token instead
 
 **Returns:**
 * `df` (Pandas DataFrame object)
