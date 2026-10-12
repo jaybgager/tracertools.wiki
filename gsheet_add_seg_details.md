@@ -20,6 +20,9 @@ This function gets neuron details for a list of segment IDs in a Google sheet co
   * whether or not to include synapse count data
 * `proofreading` (boolean, optional, default=True)
   * whether or not to include proofreading status
+* `oauth` (boolean, optional, default=False)
+  * by default this function assumes you want to use a google service account for authentication
+  * setting this to `True` attempts to use an OAuth token instead
 
 **Returns:**
 * fills the chosen tab with the requested data (including a copy of the original segment ID column)
