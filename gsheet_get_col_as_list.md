@@ -15,6 +15,9 @@ This function gets the data of a Google sheet column as a Python list using the 
   * column numbers start at 1 for column A, which is the default
 * `ignore_header` (boolean, optional, default=False)
   * if set to `True`, will skip the first row of the column
+* `oauth` (boolean, optional, default=False)
+  * by default this function assumes you want to use a google service account for authentication
+  * setting this to `True` attempts to use an OAuth token instead
 
 **Returns:**
 * `col` (list)
