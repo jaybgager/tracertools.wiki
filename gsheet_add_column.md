@@ -15,8 +15,8 @@ Adds the data from a Python list as a column to a tab in a Google sheet using th
   * be aware that large integers passed may sometimes be converted to scientific notation
   * it's recommended to pass all data to the spreadsheet as strings if possible to avoid this
 * `oauth` (boolean, optional, default=False)
-  * by default this function assumes you want to use a Google service account for authentication
-  * setting this to `False` attempts to use an OAuth token instead
+  * by default this function assumes you want to use a google service account for authentication
+  * setting this to `True` attempts to use an OAuth token instead
 
 **Returns:**
 * adds the passed list to the first empty column of the specified tab of the chosen sheet
