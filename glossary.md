@@ -66,6 +66,13 @@ Multiple L2 nodes are grouped into an L3 node and so on until you reach a layer 
 ### cloudvolume
 A Python package that allows reading and writing of neuroglancer volumes directly in RAM without having to write to a hard drive, documentation for which can be found [here](https://github.com/seung-lab/cloud-volume). Used in a number of processes including mesh-related operations, creating and hosting volumes both locally or on a bucket, and spatial segment lookup.
 
+### comparison view
+Within the context of neuroglancer, a comparison view is a common method for structuring a neuroglancer state to quickly see the differences between multiple segments. It generally contains two segments corresponding to the initial and final states of a neuron before and after proofreading. 
+
+The initial segment is colored red `#ff0000` and the final is colored cyan `#00ffff` with the 3D rendering opacity set to `0.99` to display them both as slightly translucent. This configuration causes regions of overlap to appear grey, representing the unchanged portion of the initial retained by the final. Likewise, any regions removed from the initial will appear as red, while regions added during proofreading will appear as cyan. This can actually be done with any two directly complementary colors, but red-cyan is conventional.
+
+Comparison views may also include annotation layers with the coordinates of edit sites and/or synapses that were added or removed during proofreading.
+
 ### DataFrame / df
 A type of Python object generated using the [Pandas](https://www.w3schools.com/python/pandas/default.asp) Python package. Similar to a table or spreadsheet, but with various optimizations for searching and performing calculations on the data it contains. Commonly used as the storage format for [CAVE](https://github.com/jaybgager/tracertools/wiki/glossary#cave--caveclient) tables of annotations, edits, or segment information. Often abbreviated "df".
 
