@@ -99,6 +99,7 @@ OUTPUT:
 Here, the `ts = datetime.datetime(2026,8,1)` code created a datetime object representing the 1st of August 2026, which was then passed into the function using the `timestamp` argument.
 
 ### Detailed Results
+If you want more detail than just the total synapse count, you can set the `detailed_results` argument to `True` to get the incoming and outgoing counts separately.
 
 INPUT:
 ```
@@ -114,15 +115,21 @@ synapses = tt.count_synapses(
     detailed_results = True, 
 )
 
+print("Synapse Counts:")
 print(synapses)
 ```
 
 OUTPUT:
 ```
+The following segment IDs weren't present in the queried synapse table and are therefore likely to be outdated or malformed.
+Try a passing a different timestamp for any that are legitimate.
+[720575940380068115]
+
+Synapse Counts: 
 {
     720575940380068115: {'in': 0, 'out': 0, 'all': 0},
     720575941609391725: {'in': 45, 'out': 291, 'all': 336},
     720575941354901552: {'in': 2822, 'out': 5424, 'all': 8246}
 }
 ```
-
+Note that we still get the error message for the no-synapse nucleus segment ID like in the default example.
