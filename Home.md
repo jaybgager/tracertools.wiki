@@ -143,5 +143,8 @@ Below are brief descriptions of each function in the tracertools package. For de
 * [triage_segs](https://github.com/jaybgager/tracertools/wiki/triage_segs) - check to see if a list of segment IDs passes through known rough areas of a dataset
 * [visualize_skeletons](https://github.com/jaybgager/tracertools/wiki/visualize_skeletons) - creates a microviewer window to view the skeletons of a list of segment IDs, color coded for thickness
 
+## Jank
+[Here](https://github.com/jaybgager/tracertools/wiki/jank) you can find a collection of documented undesirable, odd, or downright janky behaviors that sometimes happen when using these tools in certain circumstances, often when they're interfacing with other software. Causes are explained and workarounds are provided whenever possible. If you're running into a problem that doesn't seem like user error, check the jank page!
+
 ## License
 The tracertools package is licensed under the GNU General Public License v3.0. See the [LICENSE](https://github.com/jaybgager/tracertools/blob/main/LICENSE) file for more details.
