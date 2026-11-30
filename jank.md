@@ -16,7 +16,7 @@ This happens because JavaScript, which triggers when the page loads, stores all 
 
 Modern versions of neuroglancer's state builders account for this, but if you're constructing your own long-format URL from scratch you need to make sure you treat any segment IDs as strings instead of numbers by putting them in quotes (`"`) before you JSON-encode them.
 
-For example, the following layer dictionary for a spelunker state using the BANC dataset would round the segment IDs `[720575941574158075, 720575941536580634]` into `720575941574158100` and `720575941536580600`:
+For example, the following layer dictionary for a spelunker state using the BANC dataset would round the segment IDs `[720575941574158075, 720575941536580634]` into `720575941574158100` and `720575941536580600` when you paste the resulting long-format url made from it into your browser and load the page:
 
 ```
 {
@@ -38,7 +38,24 @@ To fix it, just put each ID in quotes like so:
 }
 ```
 
-You can do this automatically for a list of IDs using `list(map(str,id_list))`
+You can also do this automatically for a list of IDs using `list(map(str,name_of_id_list))` like so:
+
+```
+# makes a list of the segment IDs as integers
+seg_id_integer_list = [720575941574158075, 720575941536580634]
+
+# applies ("maps") the "str()" function to each item in the integer list to convert them to strings
+# then makes a list out of these new string values
+seg_id_string_list = list(map(str, seg_id_integer_list))
+
+# feeds the string-ified list into the segmentation layer dictionary
+{
+    "type": "segmentation",
+    "name": "Segmentation",
+    "source": "graphene://middleauth+https://cave.fanc-fly.com/segmentation/table/wclee_fly_cns_001",
+    "segments": seg_id_string_list,
+}
+```
 
 
 
