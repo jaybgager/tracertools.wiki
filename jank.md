@@ -57,6 +57,18 @@ seg_id_string_list = list(map(str, seg_id_integer_list))
 }
 ```
 
+### Google Sheets Conversion to Scientific Notation
+If you're importing a `.csv` or similar file to Google Sheets, its default behavior will attempt to automaticaly convert text to numbers, dates, and formulas. Similarly, it will try to convert large integers to scientific notation. To avoid both of these issues, take the following precautions:
+
+1. Make sure you pass all segment IDs as strings instead of integers or floats when creating the `.csv` file for upload.
+
+2. During the upload process, a popup will appear that will have a checkbox with the text `Convert text to numbers, dates, and formulas` like the one below:
+
+<img width="501" height="308" alt="image" src="https://github.com/user-attachments/assets/51586bda-8b57-46ee-a176-4ed960cdb39b" />
+
+The box will be checked by default. Simply uncheck it before clicking the `Import` button as shown below:
+
+<img width="501" height="308" alt="image" src="https://github.com/user-attachments/assets/5bbd5a97-2236-40e9-bb95-fa756b1fe4fc" />
 
 
 
