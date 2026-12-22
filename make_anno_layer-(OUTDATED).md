@@ -1,3 +1,6 @@
+>[!WARNING]
+>This page is an archived reference for the precursor to the current [make_ng_layer_anno](https://github.com/jaybgager/tracertools/wiki/make_ng_layer_anno) function, and no longer refers to any function present in tracertools. 
+
 This function converts a list of annotations into a neuroglancer-format dictionary for an annotation layer.
 
 **Arguments:**
