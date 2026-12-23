@@ -1,8 +1,4 @@
->[!WARNING]
->PAGE UNDER CONSTRUCTION!
-
 This function generates a neuroglancer link from various parameters. It's used by several other functions.
-
 
 **Arguments:**
 * `datastack` (string, mandatory)
@@ -47,7 +43,7 @@ This function generates a neuroglancer link from various parameters. It's used b
   * passing a string-format hexadecimal value sets the color of the bounding box surrounding the segmentation layer
   * e.g. "#FF0000" for red
   * not compatible with custom datastacks, which should pass this info manually using the `custom_layers` argument
-* `stack_mesh_bbox_color` (str, optional, default = None)
+* `stack_mesh_bbox_color` (string, optional, default = None)
   * passing a string-format hexadecimal value sets the color of the bounding box surrounding the stack mesh layer if one is present
   * e.g. "#FF0000" for red
   * not compatible with custom datastacks, which should pass this info manually using the `custom_layers` argument
@@ -98,17 +94,17 @@ This function generates a neuroglancer link from various parameters. It's used b
   * used to manually set the background color of the 3d panel by passing a hexadecimal value
   * e.g. `#FFFFFF` would result in a white background
   * the default value of `None` uses whatever viewer default is (usually black)
-* `gpu_memory_limit` (int, optional, default = None)
+* `gpu_memory_limit` (integer, optional, default = None)
   * used to manually set amount of GPU memory neuroglancer is allowed to use, in bytes
   * e.g. `1000000000` = 1 gigabyte of GPU memory
   * the default value of `None` uses whatever viewer's default is, often 1GB
   * higher limits (e.g. `4000000000`) may mitigate jumpiness or lag, but going too high may slow down other processes on your computer
-* `system_memory_limit` (int, optional, default = None)
+* `system_memory_limit` (integer, optional, default = None)
   * used to manually set amount of system memory (RAM) neuroglancer can use, in bytes
   * e.g. `1000000000` = 1 gigabyte of RAM
   * default value of `None` uses whatever viewer's default is, often 1GB
   * higher limits (e.g. `4000000000`) may mitigate jumpiness or lag, but going too high may slow down other processes on your computer
-* `concurrent_chunk_requests` (int, optional, default = None)
+* `concurrent_chunk_requests` (integer, optional, default = None)
   * the number of chunks that can be requested for downloading from a host source at once
   * increasing it may help alleviate 2D loading delays at the cost of increasing the burden on your internet connection and processors
   * default value of `None` uses viewer default, usually 100
