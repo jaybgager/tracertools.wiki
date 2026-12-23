@@ -76,109 +76,67 @@ MOVE TO CUSTOM LAYERS  * the [make_ng_layer_img](https://github.com/jaybgager/tr
   * each value should be between -1.0 and 1.0
   * default value of None uses stack default angle
   * default None with a custom stack results in [0.0, 0.0, 0.0, 1.0]
-  * invalid quaternions will be adjusted, for more info, see the [quaternions](https://github.com/jaybgager/tracertools/wiki/make_ng_link/#quaternions) section below 
-* `panel_layout` (str, optional, default = "xy-3d"):
-  * used to manually set which neuroglancer panels start visible, options include
-    "xy", "yz", "xz", "3d", "xy-3d", "yz-3d", "xz-3d", and "4panel-alt"
-* `show_slice` (bool, optional, default = False)
-  * whether or not to show the 2d panel slice in the 3d panel
-* `viewer_site` (str, optional, default = None):
-  * used to override datastack's default viewer site with custom viewer site hosting url
-    if default value is passed with custom datastack, https://spelunker.cave-explorer.org will be used
-* `viewer_resolution` (list of 3 ints, optional, default = None):
+  * invalid quaternions will be normalized; for more info on this process, see the [quaternions](https://github.com/jaybgager/tracertools/wiki/quaternions) page of the wiki 
+* `panel_layout` (string, optional, default = "xy-3d")
+  * used to manually set which neuroglancer panels start visible
+  * options include `xy`, `yz`, `xz`, `3d`, `xy-3d`, `yz-3d`, `xz-3d`, and `4panel-alt`
+* `show_slice` (boolean, optional, default = False)
+  * whether or not to show the 2D panel slice in the 3D panel
+* `viewer_site` (string, optional, default = None)
+  * used to override a datastack's default viewer (version of neuroglancer) by passing the hosting address of a different viewer
+  * if the default value of `None` is passed with a custom datastack `https://spelunker.cave-explorer.org` will be used
+* `viewer_resolution` (list of 3 integers, optional, default = None)
   * used to manually set the voxel dimensions of the viewer in nanometers per voxel
-* `bg_color_3d` (str, optional, default = None):
-  * used to manually set the background color of the 3d panel by passing a hex value
-    e.g. "#FFFFFF" would result in a white background
-    default value of None uses whatever viewer default is (usually black)
+  * e.g. the `brain_an_nerve_cord` datastack uses [4, 4, 45] for the viewer resolution
+  * default value of `None` will use a datastack's default resolution (this is recommended)
+  * you must pass a value for this argument if using a custom datastack
+* `bg_color_3d` (string, optional, default = None)
+  * used to manually set the background color of the 3d panel by passing a hexadecimal value
+  * e.g. "#FFFFFF" would result in a white background
+  * the default value of `None` uses whatever viewer default is (usually black)
 * `gpu_memory_limit` (int, optional, default = None):
-  * used to manually set amount of GPU memory neuroglancer can use, in bytes
-    e.g. 1000000000 = 1 gigabyte of GPU memory
-    default value of None uses whatever viewer's default is, often 1GB
-    higher limits (e.g. 4000000000) may mitigate jumpiness or lag, 
-    but going too high may slow down other processes on your computer
+  * used to manually set amount of GPU memory neuroglancer is allowed to use, in bytes
+  * e.g. `1000000000` = 1 gigabyte of GPU memory
+  * the default value of `None` uses whatever viewer's default is, often 1GB
+  * higher limits (e.g. `4000000000`) may mitigate jumpiness or lag, but going too high may slow down other processes on your computer
 * `system_memory_limit` (int, optional, default = None):
   * used to manually set amount of system memory (RAM) neuroglancer can use, in bytes
-    e.g. 1000000000 = 1 gigabyte of RAM
-    default value of None uses whatever viewer's default is, often 1GB
-    higher limits (e.g. 4000000000) may mitigate jumpiness or lag, 
-    but going too high may slow down other processes on your computer
-* `concurrent_chunk_requests` (int, optional, default = None):
-  * unclear, but this seems to control the number of chunks that can be loaded into memory at once
-    lowering it may help slow 2D loading, but reduce the range you can move before needing to load new chunks
-* `adaptive_downsampling` (bool, optional, default = True):
-  * not entirely sure what this does, but you can try setting it to False if you're having loading issues
-* `prefetching` (bool, optional, default = True):
-  * not entirely sure what this does, but you can try setting it to False if you're having loading issues
-* `long_url` (bool, optional, default=False):
+  * e.g. `1000000000` = 1 gigabyte of RAM
+  * default value of `None` uses whatever viewer's default is, often 1GB
+  * higher limits (e.g. `4000000000`) may mitigate jumpiness or lag, but going too high may slow down other processes on your computer
+* `concurrent_chunk_requests` (int, optional, default = None)
+  * the number of chunks that can be requested for downloading from a host source at once
+  * increasing it may help alleviate 2D loading delays at the cost of increasing the burden on your internet connection and processors
+  * default value of `None` uses viewer default, usually 100
+* `adaptive_downsampling` (boolean, optional, default = True)
+  * unclear exactly how this works
+  * seems like it reduces 2D image and/or 3D mesh quality for chunks in areas not currently in the viewer
+  * theoretically turning this off may cause lag, but in practice it doesn't appear to affect much
+* `prefetching` (boolean, optional, default = True)
+  * prefetching allows neuroglancer to preload chunks near the camera focal point in anticipation of movement
+  * the cost is higher burden on RAM and internet connection
+  * turning this off may help with movement lag when panning in 2D at the cost of more frequent loading during movement
+* `long_url` (boolean, optional, default = False)
   * optional toggle to get the default long-form NG url as output instead of using a shortened link
-    automaticaly set to True for custom datastacks, whch have no link shortening service
-    long urls may be too long to paste into common message client with character limits, 
-    particularly if they have many annotations
-* `print_state` (bool, optional, default = False):
-  * if set to True, the final state dictionary used to build the url will print
-    useful for troubleshooting
+  * automatically set to `True` for custom datastacks, which have no link shortening service
+  * long urls may be too long to paste into common message client with character limits, particularly if they have many annotations
+* `print_state` (boolean, optional, default = False)
+  * if set to `True`, the final state dictionary used to build the url will print out
+  * useful for troubleshooting
 * `return_state` (bool, optional, default = False):
-  * if set to True, the function will return the final state dictionary instead of a url
-    useful for troubleshooting
-
-## Quaternions
-When attempting to describe an object's rotation in 3 dimensions using math, [several different approaches](https://www.mattkeeter.com/projects/rotation/) exist, each with benefits and drawbacks. Neuroglancer uses tumbler-style rotation, and represents the angle of rotation using a type of 4-component vector called a [quaternion](https://en.wikipedia.org/wiki/Quaternion). Quaternions have advantages that help them avoid common problems with other representations of 3D rotation like [gimbal locking](https://en.wikipedia.org/wiki/Gimbal_lock) and keep rapid changes in movement smooth.
-
-You don't need to know the [actual math](https://lucidar.me/en/quaternions/quaternions-rotations) that underlies them, but for the purposes of neuroglancer, the main thing to understand is that a quaternion encodes 2 pieces of information: the rotation of an object around an axis, and the rotation of that axis itself in the x, y, and z directions. 
-
-In neuroglancer, the first 3 components of the quaternion represent the rotation of the axis in x, y, and z respectively. Because of how the math works, these don't scale evenly (i.e. a rotation around the X axis of 0.5 isn't half as much rotation as 1.0). For example, rotating the view from the default starting position of [0, 0, 0, 1] where the positive Z axis (blue compass line) points directly away from the camera to a position 180 degrees around the X axis (red compass line) where the positive Z axis points directly towards the camera would be represented by [1, 0, 0, 0] (technically [-1, 0, 0, 0] would work as well, since both represent rotations of 180 degrees around the X axis in opposite directions, which result in the same final position). However, a rotation from [0, 0, 0, 1] of 90 degrees instead - so that the positive Z axis points directly downward - would be represented by [0.7071067811865475, 0, 0, 0.7071067811865475].
-
-The 4th component of the quaternion represents the rotation of the view around the axis created by the first 3 components. As with the other components, trying to get an intuitive feel for how this number affects the actual rotation is difficult because of the way the math works. The important thing to be aware of for the purpose of neuroglancer is that all 4 components must be normalized to one another so that they represent the same amounts of change using the same numbers.
-
-The make_ng_link function handles this automatically, but if you'd like to understand what it's doing, read the Normalizing Quaternions section below.
-
-### Normalizing Quaternions
-One of the requirements for a quaternion to be valid is that the square root of the sum of the squares of each of its components (a quality called "Euclidean Length") must be 1.0. If you pass an invalid quaternion, it can still be used, but it must be normalized first. For instance:
-
-If you passed the values `[1, -2, -3, 5]` for `the angle_3d` argument, these would be normalized to `[0.16012815380508713, 0.32025630761017426, -0.48038446141526137, 0.8006407690254357]`, which preserves their relative values in relation to one another in terms of how much rotation they encode. This is achieved by dividing each component by the Euclidean Length.
-
-...
-
-* `datastack` (string, mandatory)
-  * the name of the CAVE datastack to build a link for
-* `seg_ids` (list of integers, optional, default=[])
-  * the IDs of any segments you want included with the link
-* `anno_layers` (list of dictionaries, optional, default=[])
-  * a list of annotation layer dictionaries to make layers out of
-* `region_meshes` (boolean, optional, default=False)
-  * if set to `True`, includes a layer with the default region meshes for the volume if any exist
-* `region_meshes_on` (boolean, optional, default=True)
-  * if set to `False` and `region_meshes` is set to `True`, will hide the region mesh layer
-* `seg_colors` (list of strings, optional, default=[])
-  * Optional list of hexadecimal value colors for segments starting with #
-* `seg_opacity` (float, optional, default=1.0)
-  * sets segmentation 3D opacity between 0.0 (invisible) and 1.0 (opaque)
-  * this is useful for doing segment proofreading comparisons, where the old seg is set to red (#FF0000) and the proofread seg is set to cyan (#00FFFF); this causes the overlap to turn grey, showing added regions as cyan and removed regions as red (any pair of directly complementary colors can be used)
-* `viewer_site` (string, optional, default="default")
-  * setting this to anything other than `"default"` will override the datastack's default viewer site with custom viewer site url
-* `custom_mesh_source` (string, optional, default=None)
-  * If a mesh source url is given, will create a custom mesh layer
-  * Attempts to turn on mesh segment with ID of `1`, may break if one isn't present
-* `custom_mesh_name` (string, optional, default=None)
-  * name for custom mesh layer if passed, default `None` will name the layer `"Custom Mesh"`
-* `custom_mesh_seg_ids` (list of integers, optional, default=None)
-  * the segment IDs of any segments in the custom mesh volume to be selected
-* `custom_mesh_colors` (list of strings, optional, default=None)
-  * list of colors of custom mesh in hexadecimal notation starting with # (e.g `"#00ff00"` for green)
-  * default `None` will use color list generated by [make_color_list](https://github.com/jaybgager/tracertools/wiki/make_color_list)
-* `custom_mesh_opacity` (float, optional, default=1.0)
-  * sets custom mesh 3D opacity between `0.0` (invisible) and `1.0` (opaque)
-* `view_coords` (optional, list, default=None)
-  * if volume-resolution point coordinates are passed, will set the viewer start postiion
-  * default value of `None` will use the tracertools config default start position for the chosen datastack
-* `long_url` (bool, optional, default=False)
-  * setting to `True` returns the url in the long-form neuroglancer format instead of using a shortened link
-  * by default, uses a link shortener to make output postable on platforms with character limits (e.g. Slack)
+  * if set to `True`, the function will return the final state dictionary instead of the normal output url
+  * useful for troubleshooting
 
 **Returns:**
-* `output_link` (string)
+* `out_url` (string)
   * the final neuroglancer link
+
+OR
+
+* state (string)
+  * if return_state is set to True, the function will return the state as a dictionary instead of a url
+  * this can be useful when troubleshooting issues with data sources, formatting, etc.
+  * also useful if you'd like to manually modify aspects of the state not covered by this function
 
 ## Examples
 
@@ -195,7 +153,7 @@ ng_url = tt.make_ng_link(
         720575941519923628,
         720575941703820762,
     ],
-    region_meshes = True,
+    stack_mesh = True,
 )
 
 print(ng_url)
