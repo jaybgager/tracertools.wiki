@@ -14,7 +14,7 @@ However, a rotation from [0, 0, 0, 1] of 90 degrees instead - so that the positi
 
 The 4th component of the quaternion represents the rotation of the view around the axis created by the first 3 components. As with the other components, trying to get an intuitive feel for how this number affects the actual rotation is difficult because of the way the math works. 
 
-The important thing to be aware of for the purpose of neuroglancer is that all 4 components must be normalized to one another so that they represent the same amounts of change using the same numbers. The `make_ng_link` function handles this automatically, but if you'd like to understand what it's doing, read the Normalizing Quaternions section below.
+The important thing to be aware of for the purpose of neuroglancer is that all 4 components must be normalized to one another so that they represent the same amounts of change using the same numbers. The [make_ng_link](https://github.com/jaybgager/tracertools/wiki/make_ng_link) function handles this automatically, but if you'd like to understand what it's doing, read the Normalizing Quaternions section below.
 
 ## Normalizing Quaternions
 One of the requirements for a quaternion to be valid is that the square root of the sum of the squares of each of its components (a quality called its "norm") must be 1.0. If you pass an invalid quaternion, it can still be used, but it must be normalized first so that its norm is 1.0. For instance:
