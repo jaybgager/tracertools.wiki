@@ -10,7 +10,6 @@ This function generates a neuroglancer link from various parameters. It's used b
   * for a list of datastacks with current config support, use the `get_supported_configs` function
   * to use a custom datastack and pass all info manually, set this to `None` (useful for working with unsupported stacks)
   * if using custom datastack, at least one layer must be passed with the `custom_layers` argument
-MOVE TO CUSTOM LAYERS  * the [make_ng_layer_img](https://github.com/jaybgager/tracertools/wiki/make_ng_layer_img), [make_ng_layer_seg](https://github.com/jaybgager/tracertools/wiki/make_ng_layer_seg), and [make_ng_layer_anno](https://github.com/jaybgager/tracertools/wiki/make_ng_layer_anno) functions can all be used to create such layers, which must be passed as JSON-formatted dictionaries with keys specific to the viewer site / version of neuroglancer being used
 * `seg_ids` (list of integers or strings, optional, default = None)
   * a list of segment IDs to select in the main segmentation layer
   * not compatible with custom datastacks, which should pass this info manually using the `custom_layers` argument
@@ -52,10 +51,10 @@ MOVE TO CUSTOM LAYERS  * the [make_ng_layer_img](https://github.com/jaybgager/tr
   * passing a string-format hexadecimal value sets the color of the bounding box surrounding the stack mesh layer if one is present
   * e.g. "#FF0000" for red
   * not compatible with custom datastacks, which should pass this info manually using the `custom_layers` argument
-* `custom_layers` (list, optional, default = None)
+* `custom_layers` (list of dictionaries, optional, default = None)
   * allows you to pass in a list of JSON-format dictionaries for any custom layers you want to add
-  * these can be created manually or with the `create_ng_layer_img`, `create_ng_layer_seg`, and `create_ng_layer_anno` functions
   * if using a custom datastack (i.e. `datastack` = None), you must pass at least one layer with this argument
+  * these can be created manually or made with the [make_ng_layer_img](https://github.com/jaybgager/tracertools/wiki/make_ng_layer_img), [make_ng_layer_seg](https://github.com/jaybgager/tracertools/wiki/make_ng_layer_seg), and [make_ng_layer_anno](https://github.com/jaybgager/tracertools/wiki/make_ng_layer_anno) functions
 * `turn_off_layers` (list of integers, optional, default = None)
   * any numbers passed in this list will turn the corresponding layers off by default
   * e.g. `[1, 3, 4]` would turn the visibility of the 1st, 3rd, and 4th layers off
@@ -82,24 +81,29 @@ MOVE TO CUSTOM LAYERS  * the [make_ng_layer_img](https://github.com/jaybgager/tr
   * options include `xy`, `yz`, `xz`, `3d`, `xy-3d`, `yz-3d`, `xz-3d`, and `4panel-alt`
 * `show_slice` (boolean, optional, default = False)
   * whether or not to show the 2D panel slice in the 3D panel
+* `show_axes` (boolean, optional, default = True)
+  * whether or not to show the xyz axis lines
+  * red is positive x direction
+  * green is positive y direction
+  * blue is positive z direction
 * `viewer_site` (string, optional, default = None)
   * used to override a datastack's default viewer (version of neuroglancer) by passing the hosting address of a different viewer
   * if the default value of `None` is passed with a custom datastack `https://spelunker.cave-explorer.org` will be used
 * `viewer_resolution` (list of 3 integers, optional, default = None)
   * used to manually set the voxel dimensions of the viewer in nanometers per voxel
-  * e.g. the `brain_an_nerve_cord` datastack uses [4, 4, 45] for the viewer resolution
+  * e.g. the `brain_an_nerve_cord` datastack uses `[4, 4, 45]` for the viewer resolution
   * default value of `None` will use a datastack's default resolution (this is recommended)
   * you must pass a value for this argument if using a custom datastack
 * `bg_color_3d` (string, optional, default = None)
   * used to manually set the background color of the 3d panel by passing a hexadecimal value
-  * e.g. "#FFFFFF" would result in a white background
+  * e.g. `#FFFFFF` would result in a white background
   * the default value of `None` uses whatever viewer default is (usually black)
-* `gpu_memory_limit` (int, optional, default = None):
+* `gpu_memory_limit` (int, optional, default = None)
   * used to manually set amount of GPU memory neuroglancer is allowed to use, in bytes
   * e.g. `1000000000` = 1 gigabyte of GPU memory
   * the default value of `None` uses whatever viewer's default is, often 1GB
   * higher limits (e.g. `4000000000`) may mitigate jumpiness or lag, but going too high may slow down other processes on your computer
-* `system_memory_limit` (int, optional, default = None):
+* `system_memory_limit` (int, optional, default = None)
   * used to manually set amount of system memory (RAM) neuroglancer can use, in bytes
   * e.g. `1000000000` = 1 gigabyte of RAM
   * default value of `None` uses whatever viewer's default is, often 1GB
@@ -123,7 +127,7 @@ MOVE TO CUSTOM LAYERS  * the [make_ng_layer_img](https://github.com/jaybgager/tr
 * `print_state` (boolean, optional, default = False)
   * if set to `True`, the final state dictionary used to build the url will print out
   * useful for troubleshooting
-* `return_state` (bool, optional, default = False):
+* `return_state` (boolean, optional, default = False)
   * if set to `True`, the function will return the final state dictionary instead of the normal output url
   * useful for troubleshooting
 
@@ -133,7 +137,7 @@ MOVE TO CUSTOM LAYERS  * the [make_ng_layer_img](https://github.com/jaybgager/tr
 
 OR
 
-* state (string)
+* `state` (string)
   * if return_state is set to True, the function will return the state as a dictionary instead of a url
   * this can be useful when troubleshooting issues with data sources, formatting, etc.
   * also useful if you'd like to manually modify aspects of the state not covered by this function
@@ -141,6 +145,8 @@ OR
 ## Examples
 
 ### Default Behavior
+
+The most common use case for this function allows you to choose a datastack, select some segment IDs to turn on, and add a whole-stack mesh to better see their location in the sample.
 
 INPUT:
 ```
@@ -161,10 +167,58 @@ print(ng_url)
 
 OUTPUT:
 ```
-https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/6639015473184768
+https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/5872843519164416
 ```
 
-### Custom Colors and Translucency
+### Adding Annotations
+
+You can create an annotation layer using the `make_ng_layer_anno` function and add it to the link by passing it with the `custom_layers` argument. The code below does the same thing as the previous example, but adds three red annotation points with descriptions in their own layer.
+
+INPUT:
+```
+import tracertools as tt
+
+anno_layer = tt.make_ng_layer_anno(
+    datastack = "brain_and_nerve_cord",
+    layer_type = "point",
+    annotations = [
+        [124534, 197499, 4329],
+        [113400, 121900, 3243],
+        [111611, 159900, 3742],
+    ],
+    layer_name = "Annotations",
+    layer_color = "#FF0000",
+    descriptions = [
+        "major branch point of 720575941441350235",
+        "720575941519923628 leaves dataset",
+        "soma proximal neurite of 720575941703820762"
+    ],
+)
+
+ng_url = tt.make_ng_link(
+    datastack = "brain_and_nerve_cord",
+    seg_ids = [
+        720575941441350235,
+        720575941519923628,
+        720575941703820762,
+    ],
+    stack_mesh = True,
+    custom_layers = [anno_layer]
+)
+
+print(ng_url)
+```
+
+OUTPUT:
+```
+https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/5614440569896960
+```
+
+### Comparing Two Traces
+
+Another common task is to compare two different versions of a neuron before and after proofreading. Here, the function is used to add both segment IDs, color one red and the other cyan, and set the opacity to 0.99. This causes them to display grey where they overlap, cyan where pieces were added, and red where pieces were removed.
+
+This example also sets the angle, position, and zoom of the 3D camera view and changes the default panel layout to only the 3D, while turning the axis lines off. It includes a segmentation layer with the whole-stack mesh for reference if desired, but sets it off by default.
 
 INPUT:
 ```
@@ -173,22 +227,26 @@ import tracertools as tt
 ng_url = tt.make_ng_link(
     datastack = "brain_and_nerve_cord",
     seg_ids = [
-        720575941473274509, # outdated version of 720575941441350235 #
-        720575941524660200, # outdated version of 720575941519923628 #
-        720575941565377335, # outdated version of 720575941703820762 #
-        720575941441350235,
-        720575941519923628,
-        720575941703820762,
+        720575941473274509, # outdated version of 720575941486827962
+        720575941486827962,
     ],
     seg_colors = [
-        "#FF0000",
-        "#FF0000",
-        "#FF0000",
-        "#00FFFF",
-        "#00FFFF",
-        "#00FFFF",
+        "#FF0000", # red
+        "#00FFFF", # cyan
     ],
-    translucent_seg = True,
+    seg_opacity = 0.99,
+    angle_3d = [
+        -0.6465960144996643,
+        0.6830710172653198,
+        -0.12617282569408417,
+        0.31529027223587036,
+    ],
+    zoom_3d = 32735,
+    view_coords = [124615, 197761, 4328],
+    panel_layout = "3d",
+    stack_mesh = True,
+    stack_mesh_on = False,
+    show_axes = False,
 )
 
 print(ng_url)
@@ -196,21 +254,68 @@ print(ng_url)
 
 OUTPUT:
 ```
-https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/5192707382181888
+https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/5365266840551424
 ```
 
-### Custom Mesh and Manual Viewpoint Setting
+### Custom Datastacks
+
+Instead of using a config-supported datastack, you can also directly feed your own stack info to the link builder function. While you can construct the dictionaries manually, the `tracertools` package lets you generate them easily with the `make_ng_layer_img`, `make_ng_layer_seg`, and `make_ng_layer_anno` functions.
+
+When using custom datastacks with the link builder function, you have to pass the viewer resolution manually using the `viewer_resolution` argument. While you can manually set the viewer site address, the link builder will default to Spelunker - the Seung Lab's fork of neuroglancer.
+
+The example below replicates the same state as the previous example, but does so by creating the various layers with the functions mentioned above and passing them to the link builder as a custom datastack. 
+
+Not that in order to include the stack mesh layer it has to be created as a separate segmentation layer - in this case made with the `make_ng_layer_seg` function - and passed with the image and segmentation layers using the `custom_layers` argument. To turn it off by default, you can use the `turn_off_layers` argument with a value of `[3]`, since it's the third layer in the list.
 
 INPUT:
 ```
 import tracertools as tt
 
+# generates a dictionary for the image layer
+image_layer = tt.make_ng_layer_img(
+    source = "precomputed://gs://seunglab_lee_fly_cns_001_alignment/aligned/v0",
+    layer_name = "Image",
+)
+
+# generates a dictionary for the segmentation layer
+segmentation_layer = tt.make_ng_layer_seg(
+    source = "graphene://middleauth+https://cave.fanc-fly.com/segmentation/table/wclee_fly_cns_001",
+    layer_name = "Segmentation",
+    seg_ids = [720575941473274509, 720575941486827962],
+    seg_colors = ["#FF0000","#00FFFF"],
+    opacity_3d = 0.99,
+)
+
+# generates a segmentation layer for the stack mesh
+stack_mesh_layer = tt.make_ng_layer_seg(
+    source = "precomputed://gs://lee-lab_brain-and-nerve-cord-fly-connectome/region_outlines",
+    layer_name = "Stack Mesh",
+    seg_ids = [1],
+    seg_colors = ["#f0f2f4"],
+    opacity_3d = 0.35,
+    silhouette_3d = 2.0, # this adjusts a rendering property to make the mesh look more "glassy"
+)
+
+# feeds the layers into the link builder
 ng_url = tt.make_ng_link(
-    datastack = "brain_and_nerve_cord",
-    custom_mesh_source = "https://c10s.pni.princeton.edu/tracers/examples/mesher/volume_02|neuroglancer-precomputed:",
-    custom_mesh_name = "Orange you glad you can customize mesh names?",
-    custom_mesh_color = "#FF7800",
-    view_coords = [123757, 180557, 4582],
+    datastack = None,    
+    custom_layers = [
+        image_layer, 
+        segmentation_layer, 
+        stack_mesh_layer,
+    ],
+    viewer_resolution = [4,4,45],
+    angle_3d = [
+        -0.6465960144996643,
+        0.6830710172653198,
+        -0.12617282569408417,
+        0.31529027223587036,
+    ],
+    zoom_3d = 32735,
+    view_coords = [124615, 197761, 4328],
+    panel_layout = "3d",
+    turn_off_layers = [3],
+    show_axes = False,
 )
 
 print(ng_url)
@@ -218,8 +323,10 @@ print(ng_url)
 
 OUTPUT:
 ```
-https://spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/nglstate/api/v1/4819158423306240
+https://spelunker.cave-explorer.org/#!%7B%22dimensions%22%3A%7B%22x%22%3A%5B4e-09%2C%22m%22%5D%2C%22y%22%3A%5B4e-09%2C%22m%22%5D%2C%22z%22%3A%5B4.5000000000000006e-08%2C%22m%22%5D%7D%2C%22position%22%3A%5B124615%2C197761%2C4328%5D%2C%22crossSectionScale%22%3A5%2C%22projectionOrientation%22%3A%5B-0.6465960279795985%2C0.683071031505668%2C-0.1261728283244768%2C0.3152902788088959%5D%2C%22projectionScale%22%3A32735%2C%22layers%22%3A%5B%7B%22source%22%3A%22precomputed%3A//gs%3A//seunglab_lee_fly_cns_001_alignment/aligned/v0%22%2C%22name%22%3A%22Image%22%2C%22type%22%3A%22image%22%2C%22tab%22%3A%22source%22%7D%2C%7B%22type%22%3A%22segmentation%22%2C%22name%22%3A%22Segmentation%22%2C%22source%22%3A%22graphene%3A//middleauth%2Bhttps%3A//cave.fanc-fly.com/segmentation/table/wclee_fly_cns_001%22%2C%22tab%22%3A%22segments%22%2C%22selectedAlpha%22%3A0.4%2C%22saturation%22%3A1.0%2C%22objectAlpha%22%3A0.99%2C%22meshSilhouetteRendering%22%3A0.0%2C%22segments%22%3A%5B%22720575941473274509%22%2C%22720575941486827962%22%5D%2C%22segmentColors%22%3A%7B%22720575941473274509%22%3A%22%23FF0000%22%2C%22720575941486827962%22%3A%22%2300FFFF%22%7D%7D%2C%7B%22type%22%3A%22segmentation%22%2C%22name%22%3A%22Stack%20Mesh%22%2C%22source%22%3A%22precomputed%3A//gs%3A//lee-lab_brain-and-nerve-cord-fly-connectome/region_outlines%22%2C%22tab%22%3A%22segments%22%2C%22selectedAlpha%22%3A0.4%2C%22saturation%22%3A1.0%2C%22objectAlpha%22%3A0.35%2C%22meshSilhouetteRendering%22%3A2.0%2C%22segments%22%3A%5B%221%22%5D%2C%22segmentColors%22%3A%7B%221%22%3A%22%23f0f2f4%22%7D%2C%22visible%22%3Afalse%7D%5D%2C%22showSlices%22%3Afalse%2C%22showAxisLines%22%3Afalse%2C%22layout%22%3A%223d%22%7D
 ```
 
+As you can see, custom datastacks can only produce long-form link, since they're not associated with a datastack-specific link shortener. This can be quite a large piece of text. For this reason they can sometimes be an issue when using common messaging apps that impose character restrictions, particularly if your link includes a lot of annotations.
+
 >[!NOTE]
->This output was generated on 2026/06/16 and may vary if this code is run in the future.
+>The example output was generated on 2026/12/23 and may vary if this code is run in the future.
